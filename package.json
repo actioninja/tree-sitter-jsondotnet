@@ -1,0 +1,30 @@
+{
+  "name": "tree-sitter-jsondotnet",
+  "version": "0.1.0",
+  "description": "A tree sitter grammar for the irregular json format supported by Newtonsoft Json.NET",
+  "repository": "https://github.com/actioninja/tree-sitter-jsondotnet",
+  "license": "MIT",
+  "author": {
+    "name": "actioninja"
+  },
+  "main": "bindings/node",
+  "keywords": [
+    "incremental",
+    "parsing",
+    "tree-sitter",
+    "jsondotnet"
+  ],
+  "dependencies": {
+    "nan": "^2.15.0",
+    "tree-sitter-cli": "^0.25"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  },
+  "scripts": {
+    "prestart": "tree-sitter build --wasm",
+    "compile": "npx tsc && npx tree-sitter generate",
+    "testts": "npm run compile && npx tree-sitter test",
+    "start": "npx tsc && tree-sitter playground"
+  }
+}

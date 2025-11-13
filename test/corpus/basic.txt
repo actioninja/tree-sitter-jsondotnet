@@ -1,0 +1,120 @@
+==================
+Empty object
+==================
+
+{}
+
+---
+
+(source_file
+  (object))
+
+==================
+Empty array
+==================
+
+[]
+
+---
+
+(source_file
+  (array))
+
+==================
+Number as root
+==================
+
+42
+
+---
+
+(source_file
+  (number))
+
+==================
+String as root
+==================
+
+"hello"
+
+---
+
+(source_file
+  (string))
+
+==================
+Boolean true as root
+==================
+
+true
+
+---
+
+(source_file
+  (true))
+
+==================
+Boolean false as root
+==================
+
+false
+
+---
+
+(source_file
+  (false))
+
+==================
+Null as root
+==================
+
+null
+
+---
+
+(source_file
+  (null))
+
+==================
+Negative number
+==================
+
+-42.5
+
+---
+
+(source_file
+  (number))
+
+==================
+Hex number
+==================
+
+0xFF
+
+---
+
+(source_file
+  (number))
+
+==================
+Infinity
+==================
+
+Infinity
+
+---
+
+(source_file
+  (number))
+
+==================
+NaN
+==================
+
+NaN
+
+---
+
+(source_file
+  (number))

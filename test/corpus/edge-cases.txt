@@ -1,0 +1,148 @@
+==================
+Object with all Json.NET features
+==================
+
+{
+  // Unquoted keys
+  unquoted: 'single quotes',
+  
+
+  /* Multiline comment + Array with trailing comment */
+  trailingComma: [ 1, 2, 3, ],
+
+  // leading and trailing decimal point
+  leadingDecimal: .5,
+  trailingDecimal: 5.,
+  
+  // Hex numbers
+  hex: 0xDEADBEEF,
+  
+  // Special values
+  infinity: Infinity,
+  notANumber: NaN,
+  
+  // Trailing comma
+  trailing: true,
+}
+
+---
+
+(source_file
+  (object
+    (comment)
+    (member
+      name: (identifier)
+      value: (string))
+    (comment)
+    (member
+      name: (identifier)
+      value: (array
+        (number)
+        (number)
+        (number)))
+    (comment)
+    (member
+      name: (identifier)
+      value: (number))
+    (member
+      name: (identifier)
+      value: (number))
+    (comment)
+    (member
+      name: (identifier)
+      value: (number))
+    (comment)
+    (member
+      name: (identifier)
+      value: (number))
+    (member
+      name: (identifier)
+      value: (number))
+    (comment)
+    (member
+      name: (identifier)
+      value: (true))))
+
+==================
+Unsupported JSON5 Features
+:error
+==================
+
+{
+    multilineString: "  \ 
+",
+    stringHexEscapes: "\x00",
+    stringUnicodeEscapes: "\A\C/\D\C",
+
+    leadingPositiveSymbol: +2,
+}
+
+---
+
+==================
+Complex nested structure
+==================
+
+{
+  data: [
+    {
+      id: 1,
+      values: [true, false, null]
+    },
+    {
+      id: 2,
+      values: [-3.14, 0xFF, Infinity]
+    }
+  ]
+}
+
+---
+
+(source_file
+  (object
+    (member
+      name: (identifier)
+      value: (array
+        (object
+          (member
+            name: (identifier)
+            value: (number))
+          (member
+            name: (identifier)
+            value: (array
+              (true)
+              (false)
+              (null))))
+        (object
+          (member
+            name: (identifier)
+            value: (number))
+          (member
+            name: (identifier)
+            value: (array
+              (number)
+              (number)
+              (number))))))))
+
+==================
+Empty object with comments
+==================
+
+{
+  // Nothing here
+}
+
+---
+
+(source_file
+  (object
+    (comment)))
+
+==================
+Array with only trailing comma
+:error
+==================
+
+[,]
+
+---

@@ -1,0 +1,85 @@
+==================
+Double quoted string
+==================
+
+"hello world"
+
+---
+
+(source_file
+  (string))
+
+==================
+Single quoted string
+==================
+
+'hello world'
+
+---
+
+(source_file
+  (string))
+
+==================
+String with escape sequences
+==================
+
+"line 1\nline 2\ttab"
+
+---
+
+(source_file
+  (string))
+
+==================
+String with unicode escape
+==================
+
+"Unicode: \u0041"
+
+---
+
+(source_file
+  (string))
+
+==================
+String with hex escape (unsupported)
+:error
+==================
+
+"Hex: \x41"
+
+---
+
+==================
+Multiline string with backslash continuation (unsupported)
+:error
+==================
+
+"This is a \
+multiline \
+string"
+
+---
+
+==================
+String with escaped quotes
+==================
+
+"He said \"hello\""
+
+---
+
+(source_file
+  (string))
+
+==================
+Single quote string with escaped quote
+==================
+
+'It\'s working'
+
+---
+
+(source_file
+  (string))
